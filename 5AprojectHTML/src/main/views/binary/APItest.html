@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Send POST Request</title>
+</head>
+<body>
+    <button id="sendRequestButton">Send Request</button>
+    <pre id="responseOutput"></pre>
+
+    <script>
+        document.getElementById('sendRequestButton').addEventListener('click', () => {
+            const url = 'https://ai-maas.wair.ac.cn/maas/v1/chat/completions';
+            const params = {
+                model: 'taichu_llm',
+                messages: [{"role": "user", "content": "你好"}],
+                stream: false
+            };
+            const headers = {
+                'Authorization': 'Bearer xjoipcni3xd1id677dgme1md',
+                'Content-Type': 'application/json'
+            };
+
+            fetch(url, {
+                method: 'POST',
+                headers: headers,
+                body: JSON.stringify(params)
+            })
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error(`Request failed with status ${response.status}`);
+                }
+                return response.json();
+            })
+            .then(data => {
+                const content = data.choices[0].message.content;
+                document.getElementById('responseOutput').textContent = content;
+            })
+            .catch(error => {
+                document.getElementById('responseOutput').textContent = `Request failed: ${error}`;
+            });
+        });
+    </script>
+</body>
+</html>
